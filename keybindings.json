@@ -1,0 +1,67 @@
+// 既定値を上書きするには、このファイル内にキー バインドを挿入します
+[
+    { //window移動
+        "key": "ctrl+l",
+        "command": "workbench.action.nextEditor",
+        "when": "!terminalFocus && !sideBarFocus && neovim.mode != insert"
+    },
+    {
+        "key": "ctrl+h",
+        "command": "workbench.action.previousEditor",
+        "when": "!terminalFocus && !sideBarFocus && neovim.mode !== insert '"
+    },
+    { // ターミナル関係
+        "key": "ctrl+space shift+h", // ターミナルの表示/非表示
+        "command": "workbench.action.togglePanel"
+    },
+    {
+        "key": "ctrl+space h", // ターミナルにフォーカス
+        "command": "workbench.action.terminal.focus"
+    },
+    { //サイドバー関係
+        "key": "ctrl+space shift+d", // プライマリサイドバーの表示/非表示
+        "command": "workbench.action.toggleSidebarVisibility"
+    },
+    {
+        "key": "ctrl+space d", // プライマリサイドバーにフォーカス
+        "command": "workbench.action.focusSideBar"
+    },
+    {
+        "key": "ctrl+space shift+n", // セカンダリサイドバーの表示/非表示
+        "command": "workbench.action.toggleAuxiliaryBar"
+    },
+    {
+        "key": "ctrl+space n", // セカンダリサイドバーにフォーカス
+        "command": "workbench.action.focusAuxiliaryBar"
+    },
+    {
+        "key": "ctrl+space t", // エディタにフォーカス
+        "command": "workbench.action.focusFirstEditorGroup"
+    },
+    { //neovim用のundo
+        "key": ",",
+        "command": "undo",
+        "when": "editorTextFocus && neovim.init && neovim.mode == 'normal'"
+    },
+    {
+        "key": ".",
+        "command": "redo",
+        "when": "editorTextFocus && neovim.init && neovim.mode == 'normal'"
+    },
+    {
+        "key": "ctrl+c",
+        "command": "editor.action.clipboardCopyAction",
+        "when": "editorTextFocus"
+    },
+    {
+        "key": "ctrl+v",
+        "command": "editor.action.clipboardPasteAction",
+        "when": "editorTextFocus && !editorReadonly"
+    },
+    {
+        "key": "e",
+        "command": "vscode-neovim.send",
+        "when": "neovim.mode == 'normal' && editorTextFocus",
+        "args": "zz"
+    }
+]
