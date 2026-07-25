@@ -8,7 +8,8 @@ vim.opt.clipboard = 'unnamedplus'
 
 --不要なデフォルトキーの無効
 map({ "n", "x", "o"}, "u", "<Nop>", opts) -- undo(vscodeのを利用する)
-map({ 'n', 'x', 'o' }, '<C-r>', '<Nop>', { noremap = true, silent = true })
+map({ 'n', 'x', 'o'}, '<C-r>', '<Nop>', { noremap = true, silent = true })
+map({ "n", "x", "o"}, "e", "<Nop>", opts) -- カーソル位置を中央として画面がスクロールする
 
 -- カーソル移動系
 map({ "n", "x", "o"}, "d", "h", opts)
@@ -40,12 +41,13 @@ map({ "n", "x", "o"}, "y", "p", opts) -- ペースト
 
 -- モード変更系
 map({ "n", "x"     }, "u", "i", opts) 
-map({ "n", "x"     }, "i", "a", opts) -- i modeへ(カーソル位置から)
 map({ "n", "x"     }, "U", "o", opts) -- i modeへ(次の行から)
+map({ "n", "x"     }, "i", "a", opts) -- i modeへ(カーソル位置から)
+map({ "n", "x"     }, "I", "A", opts) -- i modeへ最後の列から
 map({ "n"          }, "k", "v", opts) -- vmodeへ
 
 -- 画面移動系(反応無し)
-map({ "n"          }, "e", "zz", opts) -- 現在のカーソル位置が中央となるように画面がスクロール
+-- map({ "n"          }, "q", "zz", opts) -- 現在のカーソル位置が中央となるように画面がスクロール
 
 -- neovim only
 if not vim.g.vscode then
